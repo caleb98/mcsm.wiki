@@ -37,12 +37,12 @@ Returns the permission level of the user who runs the action.
 
 ## GrantUserPermission
 **Default Permission Level:** Server Operator  
-**Arguments:** *`<player> <action>`*
+**Arguments:** *`<player> <action>`*  
 Grants the player the ability to use the specified action, regardless of the actions required permission level or the player's current permission level.
 
 ## ListActions
 **Default Permission Level:** Everyone  
-**Arguments:** *none*
+**Arguments:** *none*  
 Lists all available actions. These are filtered based on the user's permissions level, so actions which the user does not have permission to use will not be visible.
 
 ## ListBackupPolicies
