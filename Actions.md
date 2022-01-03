@@ -20,4 +20,30 @@ This action is primarily used for adding delays in task action sequences. Runnin
 **Arguments:** *none*  
 Disables the pvp flag in the `server.properties` file. Requires a server restart to take effect.
 
+## EnablePVP
+**Arguments:** *none*  
+Enables the pvp flag in the `server.properties` file. Requires a server restart to take effect.
 
+## GetPermissionLevel
+**Arguments:** *none*
+Returns the permission level of the user who runs the action.
+
+## ListActions
+**Arguments:** *none*
+Lists all available actions. These are filtered based on the user's permissions level, so actions which the user does not have permission to use will not be visible.
+
+## ListBackupPolicies
+**Arguments:** *none*  
+Lists all backup policies for each world.
+
+## ListBackups
+**Arguments:** *`<world name>`*  
+Lists all backups available for a given world.
+
+## ListSchedules
+**Arguments:** *none*  
+Lists all currently active schedules.
+
+## ListTasks
+**Arguments:** *none*  
+Lists all available tasks. These are filtered based on the user's permissions level, so tasks which the user does not have permission to use will not be visible.
