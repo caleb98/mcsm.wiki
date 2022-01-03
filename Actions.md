@@ -92,7 +92,7 @@ Saves the currently active world using the save-all command.
 
 ## Schedule
 **Default Permission Level:** Moderator  
-**Arguments:** *`[<schedule name>] <time> <action>`*  
+**Arguments:** *`[<schedule ID>] <time> <action>`*  
 Schedules an action to occur in the future. The scheduled action can be optionally provided with an ID as the first argument. If no ID is provided a random string is generated and assigned as the ID. The second argument is the time that the action should be executed. The third argument is the full action string that should be executed.
 
 To schedule an hourly action, the time argument should be prefixed with an H and have the format `Hmm:ss` where `mm` is the minutes part of the hour and `ss` is the seconds part of the minute when the action should occur. For example, `H30:00` schedules an action to occur at every half-hour.  
