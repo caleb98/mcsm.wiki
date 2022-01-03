@@ -32,7 +32,7 @@ Enables the pvp flag in the `server.properties` file. Requires a server restart 
 
 ## GetPermissionLevel
 **Default Permission Level:** Everyone  
-**Arguments:** *none*
+**Arguments:** *none*  
 Returns the permission level of the user who runs the action.
 
 ## GrantUserPermission
