@@ -42,8 +42,48 @@ Lists all backups available for a given world.
 
 ## ListSchedules
 **Arguments:** *none*  
-Lists all currently active schedules.
+Lists all currently active schedule IDs.
 
 ## ListTasks
 **Arguments:** *none*  
 Lists all available tasks. These are filtered based on the user's permissions level, so tasks which the user does not have permission to use will not be visible.
+
+## ListWorlds
+**Arguments:** *none*  
+Lists all currently existing worlds. These worlds are any directory in the server's directory which contain a level.dat file.
+
+## NewPassword
+**Arguments:** *none*  
+Generates a new password for the user to use for the remote management client.
+
+## RestoreBackup
+**Arguments:** *`<world name> <backup number>`*  
+Restores a backup for a given world. The world name is provided as the first argument, and the backup number as the second. The backup number can be obtained by first using the ListBackups action for the same world.
+
+## SaveServer
+**Arguments:** *none*  
+Saves the currently active world using the save-all command.
+
+## Schedule
+**Arguments:** *`[<schedule name>] <time> <action>`*  
+Schedules an action to occur in the future. The scheduled action can be optionally provided with an ID as the first argument. If no ID is provided a random string is generated and assigned as the ID. The second argument is the time that the action should be executed. The third argument is the full action string that should be executed.
+
+To schedule an hourly action, the time argument should be prefixed with an H and have the format `Hmm:ss` where `mm` is the minutes part of the hour and `ss` is the seconds part of the minute when the action should occur. For example, `H30:00` schedules an action to occur at every half-hour.  
+To schedule a daily task, the time argument should be prefixed with a D and have the format `Dhh:mm:ss` where `hh` is the hours part of the day, and `mm` and `ss` are as above. For example, `D17:30:00` schedules an action to occur every day at 5:30pm server time.  
+Actions schedules as daily or hourly will repeat until manually cancelled.
+
+If the time is specified without the D or H prefix, it is assumed to be a one-time action and may be formatted in two ways.  
+The first way is using the day format `hh:mm:ss` with optional decimal points following the seconds. Times specified this way will assume that they are to be run on the current day, or the immediate following day if the given time has already passed in the current day.  
+The second way is using the a precise date matching the [ISO local date time format](https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_LOCAL_DATE_TIME). If the given date-time has already passed then the schedule is not created and the action is not executed.
+
+## ScheduleInfo
+**Arguments:** *`<schedule ID>`*  
+Returns information about the schedule. This includes the user who created the schedule, it's execution time/type, and the action it will execute. To see a list of active schedule IDs that can be queried using this action, use the `ListSchedules` action.
+
+## SendCommand
+**Arguments:** *`<server command>`*  
+Sends a command to the server process as if it were typed in the server console normally.
+
+## SetBackupPolicy
+**Arguments:** *`<world name> <policy name> <policy arguments>`*  
+Sets the backup policy for a given world. For a list of available policies and their required arguments, see the Backup Policies page.
