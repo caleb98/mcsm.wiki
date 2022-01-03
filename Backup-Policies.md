@@ -1,1 +1,8 @@
-todo
+## NoLimitPolicy
+This policy imposes no limits on the number or size of a world's backups. It requires no arguments when being assigned using the SetBackupPolicy action.
+
+## MaxCapacityPolicy
+This policy imposes a limit on the overall size of the backup folder for a world. Whenever a new backup is created, the combined size of all backups is checked. If this size exceeds the set maximum, the oldest backups are deleted until the size is reduced below the maximum capacity. When assigned using the SetBackupPolicy action, this policy takes a single argument representing the maximum combined backup size in bytes. For example, to create a MaxCapacityPolicy where the backups folder should not exceed 10GB for the world *BestWorld*, we would use the command `SetBackupPolicy BestWorld MaxCapacityPolicy 10737418240`.
+
+## MaxCountPolicy
+This policy imposes a limit on the total number of backups saved for a world. Whenever a new backup is created, the policy checks if the total number of backups exceeds this limit and deletes the oldest backups until the total number is equal to this maximum. When assigned using the SetBackupPolicy action, this policy takes a single argument representing the maximum number of backups to be saved. For example, to create a MaxCountPolicy where a maximum of 20 backups should be saved for the world *FirstSMP*, we would use the command `SetBackupPolicy FirstSMP MaxCountPolicy 20`.
