@@ -86,4 +86,4 @@ Sends a command to the server process as if it were typed in the server console 
 
 ## SetBackupPolicy
 **Arguments:** *`<world name> <policy name> <policy arguments>`*  
-Sets the backup policy for a given world. For a list of available policies and their required arguments, see the Backup Policies page.
+Sets the backup policy for a given world. For a list of available policies and their required arguments, see the [Backup Policies](https://github.com/caleb98/mcsm/wiki/Backup-Policies) page.
