@@ -87,3 +87,35 @@ Sends a command to the server process as if it were typed in the server console 
 ## SetBackupPolicy
 **Arguments:** *`<world name> <policy name> <policy arguments>`*  
 Sets the backup policy for a given world. For a list of available policies and their required arguments, see the [Backup Policies](https://github.com/caleb98/mcsm/wiki/Backup-Policies) page.
+
+## SetPermissionLevel
+**Arguments:** *`<player> <permission level>`*  
+Sets the MCSM permission level of a player. This is completely independent of the standard minecraft server permissions levels.
+
+## SetProperty
+**Arguments:** *`<property> <value>`*  
+Sets the value of a flag in the server.properties file. The change is applied immediately and the file is updated, however a server restart is still required for changes to take effect (same as editing the file in an editor.)
+
+## SetSeed
+**Arguments:** *`<seed>`*  
+Sets the seed as specified in the server.properties file. This is basically just shorthand for `SetProperty seed <value>`. This will not apply until the server is restarted, and will of course have no effect if the currently selected world already exists. This action is primarily for use when you want to generate a new world with a different seed.
+
+## SetWorld
+**Arguments:** *`<world name>`*  
+Sets the currently active world as specified by the *level-name* value in the server.properties file. Requires a server restart for the world to be updated. If the given world name does not already exist, then a new world is generated using the currently set seed in the server.properties file. When creating a new world using MCSM, you should use the SetSeed action as well as the SetWorld action before restarting the server. Otherwise, the new world will be identical in generation to the currently existing world, as it will use the same seed.
+
+## StartServer
+**Arguments:** *none*  
+Starts the minecraft server process.
+
+## StopServer
+**Arguments:** *none*  
+Stops the minecraft server process by sending the `stop` command.
+
+## Task
+**Arguments:** *`<task name> <task arguments>`*  
+Executes a task with the given arguments. For more information on tasks, see the [Tasks](https://github.com/caleb98/mcsm/wiki/Tasks) page.
+
+## WaitFor
+**Arguments:** *`<event>`*  
+Blocks execution of a task's action sequence until a given event occurs. 
