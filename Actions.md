@@ -28,6 +28,10 @@ Enables the pvp flag in the `server.properties` file. Requires a server restart 
 **Arguments:** *none*
 Returns the permission level of the user who runs the action.
 
+## GrantUserPermission
+**Arguments:** *`<player> <action>`*
+Grants the player the ability to use the specified action, regardless of the actions required permission level or the player's current permission level.
+
 ## ListActions
 **Arguments:** *none*
 Lists all available actions. These are filtered based on the user's permissions level, so actions which the user does not have permission to use will not be visible.
@@ -59,6 +63,10 @@ Generates a new password for the user to use for the remote management client.
 ## RestoreBackup
 **Arguments:** *`<world name> <backup number>`*  
 Restores a backup for a given world. The world name is provided as the first argument, and the backup number as the second. The backup number can be obtained by first using the ListBackups action for the same world.
+
+## RevokeUserPermission
+**Arguments:** *`<player> <action>`*  
+Revokes a permission granted to a player by the GrantUserPermission action. They will no longer have the permission override for the action, but can still use the action normally if their permissions level is high enough.
 
 ## SaveServer
 **Arguments:** *none*  
